@@ -1,0 +1,18 @@
+@url = http://localhost:3000
+### Crear nuevo rectangulo
+POST {{url}}/api/rectangulos
+Content-Type: application/json
+
+{
+    "ancho": 5,
+    "alto": 3
+}
+
+### Obtener todos los rectangulos
+GET {{url}}/api/rectangulos
+
+### Obtener rectangulo especifico
+GET {{url}}/api/rectangulos/1
+
+### Eliminar todos los rectangulos  
+DELETE {{url}}/api/rectangulos
