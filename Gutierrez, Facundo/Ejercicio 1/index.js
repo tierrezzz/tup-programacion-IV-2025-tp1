@@ -13,10 +13,22 @@ let rectangulos = [];
 const esCuadrado = (ancho, alto) => ancho === alto;
 
 // POST - Crear nuevo rectángulo
-app.post('/api/rectangulos', (req, res) => {
+app.post('/rectangulos', (req, res) => {
     const { ancho, alto } = req.body;
     
     // Validaciones
+    /*
+    // verifico que el id sea un entero positivo
+    if (!Number.isInteger(alto,ancho) || isNaN(alto,ancho) || alto,ancho <= 0) {
+        return res
+          .status(400)
+          .json({ success: false, message: "Parametro id no valido" });
+      }
+      */
+    if (ancho === undefined || alto === undefined) {
+        return res.status(400).json({ error: 'Faltan parámetros: ancho y alto son requeridos' });
+    }
+
     if (ancho === undefined || alto === undefined) {
         return res.status(400).json({ error: 'Faltan parámetros: ancho y alto son requeridos' });
     }
@@ -44,37 +56,37 @@ app.post('/api/rectangulos', (req, res) => {
     
     rectangulos.push(rectangulo);
     
-    res.status(201).json({
-        mensaje: 'Rectangulo creado exitosamente',
-        rectangulo
+    res.status(201).json({success: true, mensaje: 'Rectangulo creado exitosamente'
     });
 });
 
 // GET - Obtener todos los rectangulos
-app.get('/api/rectangulos', (req, res) => {
+app.get('/rectangulos', (req, res) => {
     const rectangulosConTipo = rectangulos.map(rect => ({
         ...rect,
         tipo: esCuadrado(rect.ancho, rect.alto) ? 'cuadrado' : 'rectangulo'
     }));
     
-    res.json({
-        total: rectangulosConTipo.length,
-        rectangulos: rectangulosConTipo
+    res.json({ success: true, rectangulos: rectangulosConTipo
     });
 });
 
 // GET - Obtener rectangulo por ID
-app.get('/api/rectangulos/:id', (req, res) => {
+app.get('/rectangulos/:id', (req, res) => {
     const id = parseInt(req.params.id);
     
     if (isNaN(id)) {
-        return res.status(400).json({ error: 'ID debe ser un numero' });
+        return res
+        .status(400)
+        .json({ error: 'ID debe ser un numero' });
     }
     
     const rectangulo = rectangulos.find(r => r.id === id);
     
     if (!rectangulo) {
-        return res.status(404).json({ error: 'Rectangulo no encontrado' });
+        return res
+        .status(404)
+        .json({ error: 'Rectangulo no encontrado' });
     }
     
     res.json({
@@ -84,15 +96,44 @@ app.get('/api/rectangulos/:id', (req, res) => {
 });
 
 // DELETE - Eliminar todos los rectangulos
-app.delete('/api/rectangulos', (req, res) => {
+
+app.delete('/rectangulos', (req, res) => {
     const cantidadEliminada = rectangulos.length;
     rectangulos = [];
     
-    res.json({
-        mensaje: 'Todos los rectangulos han sido eliminados',
-        eliminados: cantidadEliminada
+    res.json({ success: true, message: "Todos los rectangulos eliminados"
     });
+
 });
+
+// DELETE - Eliminar por id
+
+app.delete("/rectangulos/:id", (req, res) => {
+
+    // validar id
+    const id = Number(req.params.id);
+    
+    // verifico que el id sea un entero positivo
+    if (!Number.isInteger(id) || isNaN(id) || id <= 0) {
+      return res
+        .status(400)
+        .json({ success: false, message: "Parametro id no valido" });
+    }
+    
+    // Buscar producto
+    let rectanguloEncontrado = rectangulos.find((r) => r.id === id);
+    if (!rectanguloEncontrado) {
+      return res
+        .status(404)
+        .json({ success: false, message: "Producto no encontrado" });
+    }
+    
+
+    rectangulos = rectangulos.filter((r) => r.id !== id);
+
+    // retornar rectangulo
+    res.json({ success: true, data: rectanguloEncontrado });
+    });
 
 // Iniciar servidor
 app.listen(PORT, () => {
