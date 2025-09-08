@@ -1,0 +1,71 @@
+
+@url = http://localhost:3000
+
+### Crear nueva tarea (pendiente por defecto)
+POST {{url}}/tareas
+Content-Type: application/json
+
+{
+    "nombre": "Estudiar JavaScript"
+}
+
+### Crear tarea completada
+POST {{url}}/tareas
+Content-Type: application/json
+
+{
+    "nombre": "Hacer ejercicio",
+    "completada": true
+}
+
+### Obtener todas las tareas
+GET {{url}}/tareas
+
+### Obtener tareas completadas
+GET {{url}}/tareas?completada=true
+
+### Obtener tareas pendientes
+GET {{url}}/tareas?completada=false
+
+### Obtener tarea por ID
+GET {{url}}/tareas/1
+
+### Obtener tarea por nombre
+GET {{url}}/tareas/nombre/Estudiar JavaScript
+
+### Obtener estadísticas
+GET {{url}}/tareas/estadisticas
+
+### Actualizar tarea
+PUT {{url}}/tareas/1
+Content-Type: application/json
+
+{
+    "nombre": "Estudiar Node.js",
+    "completada": true
+}
+
+### Marcar tarea como completada
+PATCH {{url}}/tareas/1/completar
+Content-Type: application/json
+
+{
+    "completada": true
+}
+
+### Eliminar tarea por ID
+DELETE {{url}}/tareas/1
+
+### Eliminar todas las tareas completadas
+DELETE {{url}}/tareas?completada=true
+
+### Eliminar todas las tareas
+DELETE  {{url}}/tareas
+
+### Prueba con error - tarea duplicada
+POST {{url}}/tareas
+Content-Type: application/json
+
+{
+    "nombre": "Estudiar JavaScript"
+}
