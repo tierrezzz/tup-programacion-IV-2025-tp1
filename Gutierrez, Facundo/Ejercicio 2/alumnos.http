@@ -1,0 +1,58 @@
+### Crear nuevo alumno
+
+@url = http://localhost:3000
+
+POST {{url}}/alumnos
+Content-Type: application/json
+
+{
+    "nombre": "Pedro, luque",
+    "notas": [7, 8, 6]
+}
+
+### Crear alumno promocionado
+POST {{url}}/alumnos
+Content-Type: application/json
+
+{
+    "nombre": "María García",
+    "notas": [9, 8, 10]
+}
+
+### Crear alumno reprobado
+POST {{url}}/alumnos
+Content-Type: application/json
+
+{
+    "nombre": "Carlos López",
+    "notas": [4, 5, 3]
+}
+
+### Obtener todos los alumnos
+GET {{url}}/alumnos
+
+### Obtener alumno por ID
+GET {{url}}/alumnos/1
+
+### Actualizar alumno
+PUT {{url}}/alumnos/1
+Content-Type: application/json
+
+{
+    "notas": [8, 9, 7]
+}
+
+### Eliminar alumno
+DELETE {{url}}/alumnos/1
+
+### Eliminar todos los alumnos
+DELETE {{url}}/alumnos
+
+### Prueba con error - alumno duplicado
+POST {{url}}/alumnos
+Content-Type: application/json
+
+{
+    "nombre": "Juan Pérez",
+    "notas": [6, 7, 8]
+}
